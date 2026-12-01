@@ -12,6 +12,16 @@ app:
   ingress:
     enabled: true
     host: front.127.0.0.1.nip.io
+    className: ""
+
+  # resources:
+  #   requests:
+  #     cpu: 100m
+  #     memory: 128Mi
+  #   limits:
+  #     cpu: 500m
+  #     memory: 256Mi
+  resources: {}
 
   healthCheck:
     path: /
@@ -25,3 +35,9 @@ app:
   env:
     BACKEND_1_URL: "http://backend-1:8080"
     BACKEND_2_URL: "http://backend-2:8080"
+
+  # Extra env sources (e.g. a Secret providing DATABASE_URL)
+  envFrom: []
+
+  # Extra init containers; strings are rendered with tpl, so `{{ .Values.app.image.tag }}` is the service's image tag
+  initContainers: []
